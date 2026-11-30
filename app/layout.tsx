@@ -5,6 +5,7 @@ import Header from './components/common/Header/Header';
 import Footer from './components/common/Footer/Footer';
 import ToastNotification from './components/ToastNotification/ToastNotification';
 import ModalManager from './components/Modals/ModalManager/ModalManager';
+import Providers from './Providers';
 
 const manrope = Manrope({
   variable: '--font-family',
@@ -21,11 +22,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={manrope.variable}>
       <body>
-        <Header />
-        {children}
-        <Footer />
-        <ModalManager />
-        <ToastNotification />
+        <Providers>
+          <Header />
+          {children}
+          <Footer />
+          <ModalManager />
+          <ToastNotification />
+        </Providers>
       </body>
     </html>
   );

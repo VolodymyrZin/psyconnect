@@ -40,6 +40,11 @@
       line-height: 1.5;
       color: #707973;
 
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+
       &.selected {
         background: rgba(15, 82, 56, 0.1);
         .tickIcon {

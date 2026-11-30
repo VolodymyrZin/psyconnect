@@ -12,13 +12,13 @@ import {
 import type { PsychologistModalData } from '@/app/types/psychologist';
 import { useModalStore } from '@/app/store/modalStore';
 export default function PsychologistCard({
-  id,
+  _id,
   name,
   avatar_url,
 }: PsychologistModalData) {
   const openBooking = useModalStore(state => state.openBooking);
   const handleBookingClick = () => {
-    openBooking({ id, name, avatar_url });
+    openBooking({ _id, name, avatar_url });
   };
   return (
     <li className={`${css.cardItem} ${css.expanded}`}>

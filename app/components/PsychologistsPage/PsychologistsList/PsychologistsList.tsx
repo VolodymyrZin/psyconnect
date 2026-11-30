@@ -6,16 +6,16 @@ import { PsychologistModalData } from '@/app/types/psychologist';
 
 export default function PsychologistsList() {
   const testPsychologists: PsychologistModalData[] = [
-    { id: '1', name: 'Andy', avatar_url: '/images/heroImage.avif' },
-    { id: '2', name: 'Anna', avatar_url: '/images/heroImage.avif' },
+    { _id: '1', name: 'Andy', avatar_url: '/images/heroImage.avif' },
+    { _id: '2', name: 'Anna', avatar_url: '/images/heroImage.avif' },
   ];
   return (
     <>
       <ul className={css.psychologistsList}>
         {testPsychologists.map(psychologist => (
           <PsychologistCard
-            key={psychologist.id}
-            id={psychologist.id}
+            key={psychologist._id}
+            _id={psychologist._id}
             name={psychologist.name}
             avatar_url={psychologist.avatar_url}
           />
