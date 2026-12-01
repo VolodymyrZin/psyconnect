@@ -1,28 +1,39 @@
+import { useState } from 'react';
 import css from './FilterDropdown.module.css';
 import { IconCheck, IconChevronDown } from '@tabler/icons-react';
 export interface FilterDropdownProps {
   filterName: string;
   options: string[];
   onSelect: (value: string) => void;
+  selectedOption: string;
 }
 export default function FilterDropdown({
   filterName,
   options,
   onSelect,
+  selectedOption,
 }: FilterDropdownProps) {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   return (
     <div className={css.filterDropdown}>
-      <button type="button" className={css.filterName}>
+      <button
+        type="button"
+        onClick={() => setIsDropdownOpen(isDropdownOpen => !isDropdownOpen)}
+        className={css.filterName}
+      >
         {filterName}
         <IconChevronDown stroke={2} size={24} aria-hidden="true" />
       </button>
-      <ul className={`${css.optionsList} ${css.open}`}>
-        {options.map((option, index) => (
+      <ul className={`${css.optionsList} ${isDropdownOpen ? css.open : ''}`}>
+        {options.map(option => (
           <li key={option}>
             <button
               type="button"
-              onClick={() => onSelect(option)}
-              className={`${css.optionsItem} ${index === 1 ? css.selected : ''}`}
+              onClick={() => {
+                onSelect(option);
+                setIsDropdownOpen(false);
+              }}
+              className={`${css.optionsItem} ${option === selectedOption ? css.selected : ''}`}
             >
               {option}
               <IconCheck

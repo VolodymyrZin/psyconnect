@@ -4,10 +4,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
-  /* config options here */
-  // cacheComponents: true,
-  // partialPrefetching: true,
-  // reactCompiler: true,
+  images: {
+    domains: ['randomuser.me'],
+  },
 };
 
 export default nextConfig;
