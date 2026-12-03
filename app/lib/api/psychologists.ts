@@ -11,14 +11,19 @@ export default async function getPsychologists({
   approach,
   price_max,
 }: GetPsychologistsParams) {
-  const response = await api.get<GetPsychologistsResponse>('/psychologists', {
-    params: {
-      page,
-      limit,
-      specialization,
-      approach,
-      price_max,
-    },
-  });
-  return response.data;
+  try {
+    const response = await api.get<GetPsychologistsResponse>('/psychologists', {
+      params: {
+        page,
+        limit,
+        specialization,
+        approach,
+        price_max,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.error(error);
+    throw error;
+  }
 }

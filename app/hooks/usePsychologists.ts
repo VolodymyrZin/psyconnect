@@ -7,9 +7,13 @@ export default function usePsychologists(filters: GetPsychologistsFilters) {
     isLoading,
     isError,
     data,
+    isSuccess,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
+    isFetchNextPageError,
+    isPaused,
+    fetchStatus,
   } = useInfiniteQuery({
     queryKey: ['psychologists', filters],
     queryFn: ({ pageParam }) =>
@@ -32,5 +36,9 @@ export default function usePsychologists(filters: GetPsychologistsFilters) {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
+    isSuccess,
+    isFetchNextPageError,
+    isPaused,
+    fetchStatus,
   };
 }

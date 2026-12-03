@@ -12,7 +12,6 @@
   min-width: 0;
   &.expanded {
     padding: 56px 24px 24px 24px;
-
     .description {
       line-clamp: none;
       -webkit-line-clamp: none;
@@ -160,6 +159,8 @@
   height: 80px;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   overflow: hidden;
+  align-self: flex-start;
+  flex-shrink: 0;
 }
 .image {
   width: 100%;
@@ -295,7 +296,7 @@
   align-items: center;
   border-top: 1px solid rgba(191, 201, 193, 0.2);
   padding-top: 16px;
-  margin-top: 8px;
+  margin-top: auto;
 }
 .sessionPrice {
   display: flex;
@@ -314,4 +315,19 @@
 .wrapperBtns {
   display: flex;
   gap: 8px;
+}
+.reviewerRating {
+  display: flex;
+}
+.partStarWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.yellowStarWrapper {
+  top: -3px;
+  left: 0;
+  position: absolute;
+  overflow: hidden;
+  width: 50%;
 }

@@ -32,20 +32,39 @@ export default function PsychologistsList({
           psychologists.map(psychologist => (
             <PsychologistCard
               key={psychologist._id}
-              _id={psychologist._id}
-              name={psychologist.name}
-              avatar_url={psychologist.avatar_url}
+              psychologist={psychologist}
             />
           ))
         )}
       </ul>
-      {result.data && psychologists.length === 0 && (
+      {result.isError && (
+        <p className={css.failedLoadMore}>
+          Something went wrong. Please try again.
+        </p>
+      )}
+      {result.isFetchNextPageError && (
+        <p className={css.failedLoadMore}>Failed to load more psychologists.</p>
+      )}
+      {result.isSuccess && psychologists.length === 0 && (
         <EmptyState onClearFilters={onClearFilters} />
       )}
-      <button type="button" className={css.loadMoreBtn}>
-        Load more psychologists
-      </button>
-      <p className={css.endMessage}>You&#39;ve seen all specialists.</p>
+      {result.hasNextPage && (
+        <button
+          type="button"
+          onClick={() => result.fetchNextPage()}
+          disabled={result.isFetchingNextPage}
+          className={css.loadMoreBtn}
+        >
+          {result.isFetchingNextPage
+            ? 'Loading...'
+            : result.isFetchNextPageError
+              ? 'Try again'
+              : 'Load more psychologists'}
+        </button>
+      )}
+      {!result.hasNextPage && result.isSuccess && psychologists.length > 0 && (
+        <p className={css.endMessage}>You&#39;ve seen all specialists.</p>
+      )}
     </>
   );
 }
