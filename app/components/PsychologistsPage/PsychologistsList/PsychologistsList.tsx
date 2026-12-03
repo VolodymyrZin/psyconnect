@@ -5,6 +5,8 @@ import type { GetPsychologistsFilters } from '@/app/types/psychologist';
 import usePsychologists from '@/app/hooks/usePsychologists';
 import SkeletonCard from './SkeletonCard/SkeletonCard';
 import EmptyState from './EmptyState/EmptyState';
+import toast from 'react-hot-toast';
+import { useEffect } from 'react';
 
 export interface PsychologistsListProps {
   filters: GetPsychologistsFilters;
@@ -16,6 +18,14 @@ export default function PsychologistsList({
 }: PsychologistsListProps) {
   const result = usePsychologists(filters);
   const psychologists = result.data?.pages.flatMap(page => page.items) ?? [];
+  useEffect(() => {
+    if (result.isError && !result.isFetchNextPageError) {
+      toast.error('Something went wrong. Please try again.');
+    }
+    if (result.isFetchNextPageError) {
+      toast.error('Failed to load more psychologists.');
+    }
+  }, [result.isError, result.isFetchNextPageError]);
   return (
     <>
       <ul className={css.psychologistsList}>
@@ -37,7 +47,7 @@ export default function PsychologistsList({
           ))
         )}
       </ul>
-      {result.isError && (
+      {result.isError && !result.isFetchNextPageError && (
         <p className={css.failedLoadMore}>
           Something went wrong. Please try again.
         </p>

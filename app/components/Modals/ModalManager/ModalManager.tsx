@@ -22,7 +22,7 @@ export default function ModalManager() {
       if (modalData) {
         modalContent = (
           <BookingModal
-            id={modalData.id}
+            id={modalData._id}
             name={modalData.name}
             avatar_url={modalData.avatar_url}
           />

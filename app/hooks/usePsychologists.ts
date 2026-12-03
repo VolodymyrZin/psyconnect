@@ -16,8 +16,9 @@ export default function usePsychologists(filters: GetPsychologistsFilters) {
     fetchStatus,
   } = useInfiniteQuery({
     queryKey: ['psychologists', filters],
-    queryFn: ({ pageParam }) =>
-      getPsychologists({ page: pageParam, ...filters }),
+    queryFn: ({ pageParam }) => {
+      return getPsychologists({ page: pageParam, ...filters });
+    },
     initialPageParam: 1,
     getNextPageParam: lastPage => {
       if (

@@ -1,7 +1,11 @@
+'use client';
+import { useModalStore } from '@/app/store/modalStore';
 import Logo from '../Logo/Logo';
 import css from './Header.module.css';
 import Link from 'next/link';
 export default function Header() {
+  const openRegistration = useModalStore(state => state.openRegistration);
+  const openLogin = useModalStore(state => state.openLogin);
   return (
     <header className={`container ${css.headerContainer}`}>
       <Logo variant="header" />
@@ -22,14 +26,18 @@ export default function Header() {
       <nav className={css.navAccount} aria-label="Account navigation">
         <ul className={css.navAccountList}>
           <li>
-            <Link href="/auth/login" className={css.loginLink}>
+            <button type="button" onClick={openLogin} className={css.loginLink}>
               Log In
-            </Link>
+            </button>
           </li>
           <li>
-            <Link href="/auth/register" className={css.registerLink}>
+            <button
+              type="button"
+              onClick={openRegistration}
+              className={css.registerLink}
+            >
               Sign Up
-            </Link>
+            </button>
           </li>
         </ul>
       </nav>

@@ -37,17 +37,19 @@ export default function PsychologistCard({
 
   return (
     <li className={`${css.cardItem} ${isExpanded ? css.expanded : ''}`}>
-      <div className={css.freeSessionBadge}>
-        <svg
-          className={css.wrapperIcon}
-          width={12}
-          height={12}
-          aria-hidden="true"
-        >
-          <use href="/sprite.svg#icon-gift" />
-        </svg>
-        <span className={css.badgeText}>Free first session</span>
-      </div>
+      {psychologist.initial_consultation && (
+        <div className={css.freeSessionBadge}>
+          <svg
+            className={css.wrapperIcon}
+            width={12}
+            height={12}
+            aria-hidden="true"
+          >
+            <use href="/sprite.svg#icon-gift" />
+          </svg>
+          <span className={css.badgeText}>Free first session</span>
+        </div>
+      )}
       <div className={css.cardOverview}>
         <div className={css.wrapperImage}>
           <Image
