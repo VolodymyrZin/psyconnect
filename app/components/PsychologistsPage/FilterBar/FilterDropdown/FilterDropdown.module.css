@@ -58,3 +58,9 @@
 .tickIcon {
   display: none;
 }
+.iconChevronDown {
+  transition: transform 0.3s ease-in-out;
+}
+.iconChevronUp {
+  transform: rotate(180deg);
+}

@@ -35,6 +35,9 @@
   letter-spacing: 0.01em;
   color: #181c1c;
 }
+.errorInputLabel {
+  color: #ba1a1a;
+}
 .inputWrapper {
   position: relative;
 }
@@ -52,6 +55,9 @@
   position: absolute;
   top: 9px;
   right: 16px;
+  border: none;
+  background-color: transparent;
+  padding: 0;
 }
 .inputField {
   border: 1px solid #bfc9c1;
@@ -59,7 +65,6 @@
   width: 100%;
   padding: 8px 48px;
   background-color: #f7faf8;
-  margin-bottom: 16px;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.375;
@@ -94,6 +99,12 @@
     background-color: var(--green-active);
   }
 }
+.submitBtn:disabled {
+  cursor: not-allowed;
+  box-shadow: 0 1px 2px 0 rgba(0, 57, 37, 0.2);
+  background-color: #0d6c4a;
+  opacity: 0.2;
+}
 .authSwitchText {
   font-weight: 400;
   font-size: 16px;
@@ -105,7 +116,29 @@
 }
 .authSwitchBtn {
   display: block;
-  color: #003925;
+  color: #0d6c4a;
   border: none;
   background-color: transparent;
+}
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+.errorWrapper {
+  display: flex;
+  align-items: center;
+  gap: 2.2px;
+  margin-top: 3.5px;
+}
+.error {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.33333;
+  letter-spacing: 0.05em;
+  color: #ba1a1a;
+}
+.errorField {
+  background-color: rgba(255, 218, 214, 0.2);
+  border: 1px solid #ba1a1a;
 }

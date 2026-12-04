@@ -7,6 +7,9 @@
   right: 16px;
   bottom: 17px;
   z-index: 999;
+  background-color: #fff;
+  border: 1px solid #e0e3e1;
+  border-radius: 12px;
 }
 .closeBtn {
   position: absolute;

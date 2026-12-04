@@ -51,7 +51,10 @@
 .inputIconEye {
   position: absolute;
   top: 9px;
-  right: 16px;
+  right: 11px;
+  border: none;
+  background-color: transparent;
+  padding: 0;
 }
 .inputField {
   border: 1px solid #bfc9c1;
@@ -93,6 +96,12 @@
     background-color: var(--green-active);
   }
 }
+.submitBtn:disabled {
+  cursor: not-allowed;
+  box-shadow: 0 1px 2px 0 rgba(0, 57, 37, 0.2);
+  background-color: #0d6c4a;
+  opacity: 0.2;
+}
 .authSwitchText {
   font-weight: 400;
   font-size: 16px;
@@ -104,7 +113,7 @@
 }
 .authSwitchBtn {
   display: block;
-  color: #003925;
+  color: #0d6c4a;
   border: none;
   background-color: transparent;
 }

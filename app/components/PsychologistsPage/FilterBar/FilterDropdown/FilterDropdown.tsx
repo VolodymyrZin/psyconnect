@@ -18,11 +18,16 @@ export default function FilterDropdown({
     <div className={css.filterDropdown}>
       <button
         type="button"
-        onClick={() => setIsDropdownOpen(isDropdownOpen => !isDropdownOpen)}
+        onClick={() => setIsDropdownOpen(prev => !prev)}
         className={css.filterName}
       >
         {filterName}
-        <IconChevronDown stroke={2} size={24} aria-hidden="true" />
+        <IconChevronDown
+          stroke={2}
+          size={24}
+          aria-hidden="true"
+          className={`${css.iconChevronDown} ${isDropdownOpen ? css.iconChevronUp : ''}`}
+        />
       </button>
       <ul className={`${css.optionsList} ${isDropdownOpen ? css.open : ''}`}>
         {options.map(option => (

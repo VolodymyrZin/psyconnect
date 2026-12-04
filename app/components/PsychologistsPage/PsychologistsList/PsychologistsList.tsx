@@ -19,13 +19,10 @@ export default function PsychologistsList({
   const result = usePsychologists(filters);
   const psychologists = result.data?.pages.flatMap(page => page.items) ?? [];
   useEffect(() => {
-    if (result.isError && !result.isFetchNextPageError) {
-      toast.error('Something went wrong. Please try again.');
-    }
     if (result.isFetchNextPageError) {
       toast.error('Failed to load more psychologists.');
     }
-  }, [result.isError, result.isFetchNextPageError]);
+  }, [result.isFetchNextPageError]);
   return (
     <>
       <ul className={css.psychologistsList}>

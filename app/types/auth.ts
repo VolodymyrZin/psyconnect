@@ -1,15 +1,12 @@
-import { Psychologist } from './psychologist';
+import type { Psychologist } from './psychologist';
 
-export interface RegistrationResponse {
-  id: string;
-  name: string;
-  email: string;
-}
-export interface LoginResponse {
-  id: string;
-  name: string;
-  email: string;
-  avatarUrl: string;
+export interface AuthResponse {
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    avatarUrl: string;
+  };
 }
 export interface RegistrationValues {
   name: string;

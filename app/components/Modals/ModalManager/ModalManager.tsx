@@ -5,12 +5,21 @@ import LoginForm from '../LoginForm/LoginForm';
 import RegistrationForm from '../RegistrationForm/RegistrationForm';
 import ModalOverlay from '../ModalOverlay/ModalOverlay';
 import BookingModal from '../BookingModal/BookingModal';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 export default function ModalManager() {
   const modalType = useModalStore(state => state.modalType);
   const modalData = useModalStore(state => state.modalData);
   const closeModal = useModalStore(state => state.closeModal);
+
   let modalContent: ReactNode = null;
+  useEffect(() => {
+    if (!modalType) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = overflow;
+    };
+  }, [modalType]);
   switch (modalType) {
     case 'login':
       modalContent = <LoginForm />;
@@ -31,5 +40,6 @@ export default function ModalManager() {
       break;
   }
   if (!modalContent) return null;
+
   return <ModalOverlay onClose={closeModal}>{modalContent}</ModalOverlay>;
 }

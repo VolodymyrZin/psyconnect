@@ -5,6 +5,7 @@ import {
   IconLock,
   IconEye,
   IconAlertCircle,
+  IconEyeClosed,
 } from '@tabler/icons-react';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import type { FormikHelpers } from 'formik';
@@ -15,6 +16,7 @@ import getCurrentUser from '@/app/lib/api/currentUser';
 import { useModalStore } from '@/app/store/modalStore';
 import toast from 'react-hot-toast';
 import axios from 'axios';
+import { useState } from 'react';
 
 const initialValues: RegistrationValues = {
   name: '',
@@ -35,6 +37,7 @@ const registrationSchema = Yup.object().shape({
     .required('Password is required'),
 });
 export default function RegistrationForm() {
+  const [showPassword, setShowPassword] = useState(false);
   const setUser = useAuthStore(state => state.setUser);
   const closeModal = useModalStore(state => state.closeModal);
   const openLogin = useModalStore(state => state.openLogin);
@@ -53,8 +56,6 @@ export default function RegistrationForm() {
       } else {
         toast.error('Something went wrong. Please try again.');
       }
-    } finally {
-      actions.setSubmitting(false);
     }
   };
   return (
@@ -68,7 +69,7 @@ export default function RegistrationForm() {
         validationSchema={registrationSchema}
         onSubmit={handleSubmit}
       >
-        {({ touched, errors }) => (
+        {({ touched, errors, isSubmitting }) => (
           <Form className={css.registrationForm}>
             <label htmlFor="name" className={css.inputLabel}>
               Name
@@ -94,7 +95,7 @@ export default function RegistrationForm() {
               <ErrorMessage name="name">
                 {msg => (
                   <div className={css.errorWrapper}>
-                    <IconAlertCircle stroke={2} size={14} color=" #ba1a1a" />
+                    <IconAlertCircle stroke={2} size={14} color="#ba1a1a" />
                     <span className={css.error}>{msg}</span>
                   </div>
                 )}
@@ -108,12 +109,12 @@ export default function RegistrationForm() {
                 <IconMail
                   stroke={2}
                   size={22}
-                  color={touched.name && errors.name ? '#ba1a1a' : '#707973'}
+                  color={touched.email && errors.email ? '#ba1a1a' : '#707973'}
                   aria-hidden="true"
                   className={css.inputIconComp}
                 />
                 <Field
-                  className={css.inputField}
+                  className={`${css.inputField} ${touched.email && errors.email ? css.errorField : ''}`}
                   type="email"
                   id="email"
                   name="email"
@@ -137,23 +138,47 @@ export default function RegistrationForm() {
                 <IconLock
                   stroke={2}
                   size={20}
-                  color={touched.name && errors.name ? '#ba1a1a' : '#707973'}
+                  color={
+                    touched.password && errors.password ? '#ba1a1a' : '#707973'
+                  }
                   aria-hidden="true"
                   className={css.inputIconComp}
                 />
                 <Field
-                  className={css.inputField}
-                  type="password"
+                  className={`${css.inputField} ${touched.password && errors.password ? css.errorField : ''}`}
+                  type={showPassword ? 'text' : 'password'}
                   id="password"
                   name="password"
                   placeholder="Enter your password"
                 />
-                <IconEye
-                  stroke={2}
-                  size={20}
-                  color="#707973"
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(prev => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                   className={css.inputIconEye}
-                />
+                >
+                  {showPassword ? (
+                    <IconEyeClosed
+                      stroke={2}
+                      size={20}
+                      color={
+                        touched.password && errors.password
+                          ? '#ba1a1a'
+                          : '#707973'
+                      }
+                    />
+                  ) : (
+                    <IconEye
+                      stroke={2}
+                      size={20}
+                      color={
+                        touched.password && errors.password
+                          ? '#ba1a1a'
+                          : '#707973'
+                      }
+                    />
+                  )}
+                </button>
               </div>
               <ErrorMessage name="password">
                 {msg => (
@@ -164,8 +189,12 @@ export default function RegistrationForm() {
                 )}
               </ErrorMessage>
             </div>
-            <button type="submit" className={css.submitBtn}>
-              Sign Up
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className={css.submitBtn}
+            >
+              {!isSubmitting ? 'Sign Up' : 'Signing up...'}
             </button>
           </Form>
         )}
