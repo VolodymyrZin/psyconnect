@@ -1,6 +1,19 @@
+'use client';
+import { useModalStore } from '@/app/store/modalStore';
 import css from './ToastNotification.module.css';
 import { IconLock, IconX } from '@tabler/icons-react';
-export default function ToastNotification() {
+import { useEffect } from 'react';
+export interface ToastNotificationProps {
+  onClose: () => void;
+}
+export default function ToastNotification({ onClose }: ToastNotificationProps) {
+  const openLogin = useModalStore(state => state.openLogin);
+  useEffect(() => {
+    const timeOut = setTimeout(() => {
+      onClose();
+    }, 4000);
+    return () => clearTimeout(timeOut);
+  }, [onClose]);
   return (
     <div className={css.toastNotification}>
       <div className={css.iconBgr}>
@@ -12,13 +25,21 @@ export default function ToastNotification() {
           Please log in or create an account to save specialists to your
           favorites.
         </p>
-        <button type="button" className={css.loginBtn}>
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            openLogin();
+          }}
+          className={css.loginBtn}
+        >
           Log In
         </button>
       </div>
       <button
         type="button"
         className={css.closeBtn}
+        onClick={onClose}
         aria-label="Close notification"
       >
         <IconX

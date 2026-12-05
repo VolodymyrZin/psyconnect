@@ -24,3 +24,6 @@ export interface UserProfile {
   avatarUrl: string;
   favorites: Psychologist[];
 }
+export interface CheckSessionResponse {
+  isSessionActive: boolean;
+}

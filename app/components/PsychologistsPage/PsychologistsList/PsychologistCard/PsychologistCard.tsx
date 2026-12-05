@@ -12,19 +12,26 @@ import {
 
 import type { Psychologist } from '@/app/types/psychologist';
 import { useModalStore } from '@/app/store/modalStore';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useFavoriteStore } from '@/app/store/favoritesStore';
+import { useAuthStore } from '@/app/store/authStore';
+import { addFavorite, removeFavorite } from '@/app/lib/api/favorites';
+import ToastNotification from '@/app/components/ToastNotification/ToastNotification';
 export interface PsychologistCardProps {
   psychologist: Psychologist;
+  onRemoveFavorite: (id: string) => void;
 }
 export default function PsychologistCard({
   psychologist,
+  onRemoveFavorite,
 }: PsychologistCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isToastOpen, setIsToastOpen] = useState(false);
   const openBooking = useModalStore(state => state.openBooking);
   const favorites = useFavoriteStore(state => state.favorites);
+  const setFavorites = useFavoriteStore(state => state.setFavorites);
+  const isLoggedIn = useAuthStore(state => state.isLoggedIn);
   const isFavorite = favorites.includes(psychologist._id);
-  const toggleFavorite = useFavoriteStore(state => state.toggleFavorite);
   const handleBookingClick = () => {
     openBooking({
       _id: psychologist._id,
@@ -33,6 +40,25 @@ export default function PsychologistCard({
     });
   };
   const handleToggleExpanded = () => setIsExpanded(prev => !prev);
+  const handleToastClose = useCallback(() => setIsToastOpen(false), []);
+  const handleFavoriteClick = async () => {
+    if (!isLoggedIn) {
+      setIsToastOpen(true);
+      return;
+    }
+    try {
+      let updatedFavorite;
+      if (isFavorite) {
+        updatedFavorite = await removeFavorite(psychologist._id);
+        onRemoveFavorite(psychologist._id);
+      } else {
+        updatedFavorite = await addFavorite(psychologist._id);
+      }
+      setFavorites(updatedFavorite);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   const stars = [1, 2, 3, 4, 5];
 
   return (
@@ -94,7 +120,7 @@ export default function PsychologistCard({
       <button
         type="button"
         className={css.favourites}
-        onClick={() => toggleFavorite(psychologist._id)}
+        onClick={handleFavoriteClick}
         aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
         aria-pressed={isFavorite}
       >
@@ -221,6 +247,7 @@ export default function PsychologistCard({
           </button>
         </div>
       </div>
+      {isToastOpen && <ToastNotification onClose={handleToastClose} />}
     </li>
   );
 }

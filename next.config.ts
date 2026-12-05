@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   images: {
-    domains: ['randomuser.me'],
+    domains: ['randomuser.me', 'ftp.goit.study'],
   },
 };
 

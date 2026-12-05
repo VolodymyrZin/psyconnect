@@ -28,7 +28,6 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           {children}
           <Footer />
           <ModalManager />
-          <ToastNotification />
           <Toaster />
         </Providers>
       </body>

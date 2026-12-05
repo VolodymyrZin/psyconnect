@@ -16,19 +16,28 @@
   justify-content: center;
   align-items: center;
 }
-.navHomeLink {
+.navHomeLink,
+.navPsyLink,
+.navFavLink {
   display: block;
   font-weight: var(--font-weight-bold);
   font-size: var(--font-size-sm);
   line-height: var(--line-height-text);
+  border-bottom: 2px solid transparent;
+}
+
+.active {
   color: var(--green);
   border-bottom: 2px solid var(--green);
 }
-.navPsyLink {
-  display: block;
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-text);
+.activeIcon {
+  color: var(--green);
+}
+.navAccountListAuth {
+  display: flex;
+  gap: 16px;
+
+  align-items: center;
 }
 .navAccountList {
   display: flex;
@@ -67,4 +76,25 @@
   &:active {
     background-color: var(--green-active);
   }
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.name {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #181c1c;
+}
+.logOutLink {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.42857;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: #404943;
+  border: none;
+  background-color: transparent;
 }
