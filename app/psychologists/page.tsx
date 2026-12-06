@@ -5,13 +5,38 @@ import PsychologistsList from '../components/PsychologistsPage/PsychologistsList
 import PsychologistsPageTitle from '../components/PsychologistsPage/PsychologistsPageTitle/PsychologistsPageTitle';
 import css from './page.module.css';
 import type { GetPsychologistsFilters } from '../types/psychologist';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function PsychologistsPage() {
-  const [filters, setFilters] = useState<GetPsychologistsFilters>({});
-  const handleFilterChange = (filterUpdate: GetPsychologistsFilters) =>
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialFilters = {
+    specialization: searchParams.get('specialization') ?? undefined,
+    approach: searchParams.get('approach') ?? undefined,
+    price_max:
+      searchParams.get('price_max') !== null
+        ? Number(searchParams.get('price_max'))
+        : undefined,
+  };
+  const [filters, setFilters] =
+    useState<GetPsychologistsFilters>(initialFilters);
+  const handleFilterChange = (filterUpdate: GetPsychologistsFilters) => {
+    const params = new URLSearchParams(searchParams.toString());
+    for (const [key, value] of Object.entries(filterUpdate)) {
+      if (value !== undefined) {
+        params.set(key, String(value));
+      } else {
+        params.delete(key);
+      }
+    }
     setFilters(prev => ({ ...prev, ...filterUpdate }));
+    params.set('page', '1');
+    router.replace(`?${params.toString()}`);
+  };
+
   const handleClearFilters = () => {
     setFilters({});
+    router.replace('/psychologists');
   };
   return (
     <main className={`container ${css.psychologistsPageContainer}`}>
