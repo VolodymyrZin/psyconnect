@@ -19,7 +19,7 @@ import { addFavorite, removeFavorite } from '@/app/lib/api/favorites';
 import ToastNotification from '@/app/components/ToastNotification/ToastNotification';
 export interface PsychologistCardProps {
   psychologist: Psychologist;
-  onRemoveFavorite: (id: string) => void;
+  onRemoveFavorite?: (id: string) => void;
 }
 export default function PsychologistCard({
   psychologist,
@@ -47,10 +47,10 @@ export default function PsychologistCard({
       return;
     }
     try {
-      let updatedFavorite;
+      let updatedFavorite: string[];
       if (isFavorite) {
         updatedFavorite = await removeFavorite(psychologist._id);
-        onRemoveFavorite(psychologist._id);
+        onRemoveFavorite?.(psychologist._id);
       } else {
         updatedFavorite = await addFavorite(psychologist._id);
       }

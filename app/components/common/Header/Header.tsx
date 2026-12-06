@@ -9,10 +9,7 @@ import { IconHeartFilled } from '@tabler/icons-react';
 import { logout } from '@/app/lib/api/auth';
 import { useFavoriteStore } from '@/app/store/favoritesStore';
 import { useRouter, usePathname } from 'next/navigation';
-import { useState } from 'react';
-type ActiveLink = '/' | '/psychologists' | '/favorites';
 export default function Header() {
-  const [activeLink, setActiveLink] = useState<ActiveLink>('/');
   const user = useAuthStore(state => state.user);
   const isLoading = useAuthStore(state => state.isLoading);
   const isLoggedIn = useAuthStore(state => state.isLoggedIn);

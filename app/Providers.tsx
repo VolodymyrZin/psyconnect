@@ -6,6 +6,8 @@ import type { ReactNode } from 'react';
 import { checkSession } from './lib/api/auth';
 import getCurrentUser from './lib/api/currentUser';
 import { useAuthStore } from './store/authStore';
+import { useFavoriteStore } from './store/favoritesStore';
+import { getFavorites } from './lib/api/favorites';
 export interface ProvidersProps {
   children: ReactNode;
 }
@@ -13,6 +15,7 @@ export default function Providers({ children }: ProvidersProps) {
   const setUser = useAuthStore(state => state.setUser);
   const finishLoading = useAuthStore(state => state.finishLoading);
   const clearUser = useAuthStore(state => state.clearUser);
+  const setFavorites = useFavoriteStore(store => store.setFavorites);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -30,6 +33,13 @@ export default function Providers({ children }: ProvidersProps) {
         if (isSessionActive) {
           const user = await getCurrentUser();
           setUser(user);
+          try {
+            const selectedPsy = await getFavorites();
+            const idSelectedPsy = selectedPsy.map(psy => psy._id);
+            setFavorites(idSelectedPsy);
+          } catch (error) {
+            console.error('Unable to load the selected psychologists:', error);
+          }
         } else {
           clearUser();
         }
@@ -41,7 +51,7 @@ export default function Providers({ children }: ProvidersProps) {
       }
     };
     initAuth();
-  }, [setUser, finishLoading, clearUser]);
+  }, [setUser, finishLoading, clearUser, setFavorites]);
 
   return (
     <QueryClientProvider client={queryClient}>
