@@ -12,6 +12,8 @@
   align-self: center;
   background-color: var(--green-body);
   transition: border 0.3s ease-in-out;
+  display: flex;
+  gap: 8px;
   &:hover,
   &:focus {
     border: 2px solid var(--green-hover);

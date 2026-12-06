@@ -47,7 +47,7 @@ export default function PsychologistCard({
       return;
     }
     try {
-      let updatedFavorite: string[];
+      let updatedFavorite;
       if (isFavorite) {
         updatedFavorite = await removeFavorite(psychologist._id);
         onRemoveFavorite?.(psychologist._id);
@@ -236,7 +236,12 @@ export default function PsychologistCard({
             <span className={css.readMoreBtnText}>
               {isExpanded ? 'Read less' : 'Read more'}
             </span>
-            <IconChevronDown stroke={2} size={24} aria-hidden="true" />
+            <IconChevronDown
+              stroke={2}
+              size={24}
+              aria-hidden="true"
+              className={`${css.arrowIcon} ${isExpanded ? css.arrowIconRotate : ''}`}
+            />
           </button>
           <button
             className={css.bookingBtn}

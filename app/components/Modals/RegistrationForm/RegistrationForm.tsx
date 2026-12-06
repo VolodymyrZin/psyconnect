@@ -105,30 +105,34 @@ export default function RegistrationForm() {
               Email
             </label>
             <div className={css.inputGroup}>
-              <div className={css.inputWrapper}>
-                <IconMail
-                  stroke={2}
-                  size={22}
-                  color={touched.email && errors.email ? '#ba1a1a' : '#707973'}
-                  aria-hidden="true"
-                  className={css.inputIconComp}
-                />
-                <Field
-                  className={`${css.inputField} ${touched.email && errors.email ? css.errorField : ''}`}
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="Enter your email"
-                />
+              <div className={css.inputGroup}>
+                <div className={css.inputWrapper}>
+                  <IconMail
+                    stroke={2}
+                    size={22}
+                    color={
+                      touched.email && errors.email ? '#ba1a1a' : '#707973'
+                    }
+                    aria-hidden="true"
+                    className={css.inputIconComp}
+                  />
+                  <Field
+                    className={`${css.inputField} ${touched.email && errors.email ? css.errorField : ''}`}
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                  />
+                </div>
+                <ErrorMessage name="email">
+                  {msg => (
+                    <div className={css.errorWrapper}>
+                      <IconAlertCircle stroke={2} size={14} color=" #ba1a1a" />
+                      <span className={css.error}>{msg}</span>
+                    </div>
+                  )}
+                </ErrorMessage>
               </div>
-              <ErrorMessage name="email">
-                {msg => (
-                  <div className={css.errorWrapper}>
-                    <IconAlertCircle stroke={2} size={14} color=" #ba1a1a" />
-                    <span className={css.error}>{msg}</span>
-                  </div>
-                )}
-              </ErrorMessage>
             </div>
             <label htmlFor="password" className={css.inputLabel}>
               Create a password

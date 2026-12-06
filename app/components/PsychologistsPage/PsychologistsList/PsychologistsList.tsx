@@ -7,6 +7,7 @@ import SkeletonCard from './SkeletonCard/SkeletonCard';
 import EmptyState from './EmptyState/EmptyState';
 import toast from 'react-hot-toast';
 import { useEffect } from 'react';
+import Loader from '../../common/Loader/Loader';
 
 export interface PsychologistsListProps {
   filters: GetPsychologistsFilters;
@@ -62,6 +63,7 @@ export default function PsychologistsList({
           disabled={result.isFetchingNextPage}
           className={css.loadMoreBtn}
         >
+          {result.isFetchingNextPage && <Loader />}
           {result.isFetchingNextPage
             ? 'Loading...'
             : result.isFetchNextPageError

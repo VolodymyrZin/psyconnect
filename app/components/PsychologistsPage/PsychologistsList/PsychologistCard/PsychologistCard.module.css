@@ -331,3 +331,10 @@
   overflow: hidden;
   width: 50%;
 }
+.arrowIcon {
+  transition: transform 300ms ease-in-out;
+}
+
+.arrowIconRotate {
+  transform: rotate(180deg);
+}

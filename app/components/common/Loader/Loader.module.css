@@ -1,6 +1,6 @@
 .loader {
-  --color-1: #e2a3ae;
-  --size: 1px;
+  --color-1: #0d6c4a;
+  --size: 0.025em;
   width: calc(48 * var(--size));
   height: calc(48 * var(--size));
   border: calc(5 * var(--size)) solid var(--color-1);
