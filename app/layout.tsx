@@ -3,7 +3,6 @@ import { Manrope } from 'next/font/google';
 import './globals.css';
 import Header from './components/common/Header/Header';
 import Footer from './components/common/Footer/Footer';
-import ToastNotification from './components/ToastNotification/ToastNotification';
 import ModalManager from './components/Modals/ModalManager/ModalManager';
 import Providers from './Providers';
 import { Toaster } from 'react-hot-toast';
