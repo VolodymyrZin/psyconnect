@@ -41,10 +41,7 @@ export default function RegistrationForm() {
   const setUser = useAuthStore(state => state.setUser);
   const closeModal = useModalStore(state => state.closeModal);
   const openLogin = useModalStore(state => state.openLogin);
-  const handleSubmit = async (
-    values: RegistrationValues,
-    actions: FormikHelpers<RegistrationValues>
-  ) => {
+  const handleSubmit = async (values: RegistrationValues) => {
     try {
       await registration(values);
       setUser(await getCurrentUser());

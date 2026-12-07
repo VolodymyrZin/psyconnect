@@ -14,7 +14,7 @@ export default function Error({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <div className={css.wrapper}>
+    <div className={`container ${css.wrapper}`}>
       <h2 className={css.title}>Something went wrong!</h2>
       <button type="button" onClick={reset} className={css.button}>
         Try again

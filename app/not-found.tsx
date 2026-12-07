@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className={css.wrapper}>
+    <div className={`container ${css.wrapper}`}>
       <h2>Page not found</h2>
       <Link href="/" className={css.link}>
         Come back to main
