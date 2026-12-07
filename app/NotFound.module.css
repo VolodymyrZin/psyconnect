@@ -1,31 +1,33 @@
 .wrapper {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 24px;
-  flex: 1;
+  padding: 24px;
 }
 
 .link {
   display: block;
-  text-align: center;
-  padding: 10px 24px;
-  border-bottom: 4px solid #ffcbd3;
-  border-radius: 100px;
-  background: #ffdae0;
+  border: none;
+  border-radius: 8px;
+  color: var(--white);
+  box-shadow: 0 1px 2px 0 rgba(0, 57, 37, 0.2);
+  background-color: var(--green);
+  padding: 8.5px 16px 9.5px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.6;
+  transition: background-color 0.3s ease-in-out;
 }
+
 .link:hover,
 .link:focus {
-  background: #fff;
-  border-bottom: 4px solid rgba(0, 0, 0, 0.15);
+  background-color: var(--green-hover);
 }
+
 .link:active {
-  background: #b2b2b2;
-  border-bottom: none;
+  background-color: var(--green-active);
 }
