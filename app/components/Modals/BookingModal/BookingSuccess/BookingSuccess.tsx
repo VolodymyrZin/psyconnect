@@ -1,13 +1,10 @@
 import { IconCircleCheckFilled } from '@tabler/icons-react';
 import css from './BookingSuccess.module.css';
-import { useState } from 'react';
-import { useModalStore } from '@/app/store/modalStore';
 export interface BookingSuccessProps {
   name: string;
   onClose: () => void;
 }
 export default function BookingSuccess({ name, onClose }: BookingSuccessProps) {
-  const closeModal = useModalStore(state => state.closeModal);
   return (
     <div className={css.successState}>
       <div className={css.successIconWrapperOuter}>

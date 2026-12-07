@@ -184,6 +184,7 @@ export default function BookingForm({
                   type="date"
                   id="date"
                   name="date"
+                  min={new Date().toISOString().slice(0, 10)}
                   required
                   placeholder="Select date"
                 />

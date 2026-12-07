@@ -15,7 +15,7 @@ export default function EmptyState({ onClearFilters }: EmptyStateProps) {
       </div>
       <h2 className={css.emptyStateTitle}>
         It’s quiet here at
-        <span className={css.emptyStateTitleLight}>the moment.</span>
+        <span className={css.emptyStateTitleLight}> the moment.</span>
       </h2>
       <p className={css.emptyStateText}>
         Try adjusting your filters to find the right specialist for you.
