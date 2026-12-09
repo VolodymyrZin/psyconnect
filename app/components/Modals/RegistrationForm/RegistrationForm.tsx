@@ -8,7 +8,6 @@ import {
   IconEyeClosed,
 } from '@tabler/icons-react';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
-import type { FormikHelpers } from 'formik';
 import type { RegistrationValues } from '@/app/types/auth';
 import { registration } from '@/app/lib/api/auth';
 import { useAuthStore } from '@/app/store/authStore';

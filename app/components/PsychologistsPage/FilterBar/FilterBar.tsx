@@ -40,7 +40,7 @@ export default function FilterBar({
     <section className={css.filterBar}>
       <div className={css.wrapperSvg}>
         <svg width={18} height={18}>
-          <use href="/sprite.svg#icon-filters" />
+          <use href="/sprite.svg#icon-filters" aria-hidden="true" />
         </svg>
         <span className={css.text}>Filters</span>
       </div>
@@ -78,13 +78,15 @@ export default function FilterBar({
           />
         </li>
       </ul>
-      {isFiltersActive && <button
-        type="button"
-        onClick={onClearFilters}
-        className={css.clearFilterBtn}
-      >
-        Clear Filters
-      </button>}
+      {isFiltersActive && (
+        <button
+          type="button"
+          onClick={onClearFilters}
+          className={css.clearFilterBtn}
+        >
+          Clear Filters
+        </button>
+      )}
     </section>
   );
 }

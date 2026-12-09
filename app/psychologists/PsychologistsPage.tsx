@@ -39,17 +39,19 @@ export default function PsychologistsPage() {
     router.replace('/psychologists');
   };
   return (
-    <main className={`container ${css.psychologistsPageContainer}`}>
-      <PsychologistsPageTitle />
-      <FilterBar
-        onFilterChange={handleFilterChange}
-        onClearFilters={handleClearFilters}
-        filters={filters}
-      />
-      <PsychologistsList
-        filters={filters}
-        onClearFilters={handleClearFilters}
-      />
+    <main className={css.psychologistsPage}>
+      <div className={`container ${css.psychologistsPageContainer}`}>
+        <PsychologistsPageTitle />
+        <FilterBar
+          onFilterChange={handleFilterChange}
+          onClearFilters={handleClearFilters}
+          filters={filters}
+        />
+        <PsychologistsList
+          filters={filters}
+          onClearFilters={handleClearFilters}
+        />
+      </div>
     </main>
   );
 }

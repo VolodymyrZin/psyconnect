@@ -20,7 +20,7 @@ export default function ToastNotification({ onClose }: ToastNotificationProps) {
         <IconLock stroke={2} width={18} height={21} />
       </div>
       <div className={css.toastNotificationContent}>
-        <h1 className={css.toastNotificationTitle}>Sign in required</h1>
+        <h2 className={css.toastNotificationTitle}>Sign in required</h2>
         <p className={css.toastNotificationText}>
           Please log in or create an account to save specialists to your
           favorites.

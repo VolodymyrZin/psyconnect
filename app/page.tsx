@@ -3,9 +3,11 @@ import StatsBar from './components/HomePage/StatsBar/StatsBar';
 import css from './page.module.css';
 export default function HomePage() {
   return (
-    <main className={`container ${css.homePageContainer}`}>
-      <HeroSection />
-      <StatsBar />
+    <main className={css.homePage}>
+      <div className={`container ${css.homePageContainer}`}>
+        <HeroSection />
+        <StatsBar />
+      </div>
     </main>
   );
 }

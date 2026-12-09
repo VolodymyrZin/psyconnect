@@ -84,6 +84,15 @@ ul {
   margin-right: auto;
   padding-left: 64px;
   padding-right: 64px;
-  background-color: var(--green-body);
-  outline: 1px solid red;
+  /* outline: 1px solid red; */
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

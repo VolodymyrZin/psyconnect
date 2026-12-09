@@ -2,6 +2,7 @@ import css from './StatsBar.module.css';
 export default function StatsBar() {
   return (
     <section className={css.statsBar}>
+      <h2 className="visuallyHidden">Statistics</h2>
       <ul className={css.statsList}>
         <li className={css.statsItem}>
           <strong className={css.statsItemNumber}>120+</strong>

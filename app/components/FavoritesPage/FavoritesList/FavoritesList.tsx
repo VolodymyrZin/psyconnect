@@ -10,7 +10,7 @@ export default function FavoritesList({
   onRemoveFavorite,
 }: FavoritesListProps) {
   return (
-    <ul className={`container ${css.favoritesList}`}>
+    <ul className={css.favoritesList}>
       {favoritePsychologists.map(favoritePsychologist => (
         <PsychologistCard
           key={favoritePsychologist._id}

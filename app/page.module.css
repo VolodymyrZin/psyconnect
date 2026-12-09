@@ -1,8 +1,11 @@
+.homePage {
+  background-color: rgba(247, 250, 248, 0.8);
+  flex: 1;
+}
 .homePageContainer {
   padding-top: 40px;
   padding-bottom: 102px;
   display: flex;
   flex-direction: column;
   gap: 150px;
-  background-color: rgba(247, 250, 248, 0.8);
 }

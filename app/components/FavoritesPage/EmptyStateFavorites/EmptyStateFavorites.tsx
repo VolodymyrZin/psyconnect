@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { IconHeart, IconArrowRight } from '@tabler/icons-react';
 export default function EmptyStateFavorites() {
   return (
-    <section className={`container ${css.emptyStateFavorites}`}>
+    <section className={css.emptyStateFavorites}>
       <div className={css.innerWrapper}>
         <div className={css.emptyStateContent}>
           <div className={css.heartIcon}>

@@ -6,6 +6,7 @@ import Footer from './components/common/Footer/Footer';
 import ModalManager from './components/Modals/ModalManager/ModalManager';
 import Providers from './Providers';
 import { Toaster } from 'react-hot-toast';
+import css from './layout.module.css';
 
 const manrope = Manrope({
   variable: '--font-family',
@@ -23,9 +24,11 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={manrope.variable}>
       <body>
         <Providers>
-          <Header />
-          {children}
-          <Footer />
+          <div className={css.layout}>
+            <Header />
+            {children}
+            <Footer />
+          </div>
           <ModalManager />
           <Toaster />
         </Providers>
